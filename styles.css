@@ -538,12 +538,20 @@ img {
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.16);
 }
 
+.guide-shots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  align-items: start;
+}
+
 .guide-shot img {
   width: 100%;
-  height: 420px;
-  object-fit: cover;
-  object-position: left top;
-  border-radius: 16px;
+  height: auto;
+  max-height: 280px;
+  object-fit: contain;
+  object-position: top center;
+  border-radius: 14px;
   background: #4aa89a;
 }
 
@@ -738,7 +746,7 @@ img {
   }
 
   .guide-shot img {
-    height: 320px;
+    max-height: 240px;
   }
 }
 

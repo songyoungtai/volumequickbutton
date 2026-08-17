@@ -144,9 +144,6 @@ function applyLang(lang) {
     const key = el.getAttribute("data-i18n-alt");
     if (dict[key]) el.setAttribute("alt", dict[key]);
   });
-  document.querySelectorAll("[data-lang-shot]").forEach((img) => {
-    img.hidden = img.getAttribute("data-lang-shot") !== lang;
-  });
   document.querySelectorAll(".lang-toggle button").forEach((btn) => {
     btn.classList.toggle("is-active", btn.dataset.lang === lang);
   });
