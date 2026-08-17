@@ -71,6 +71,17 @@
               <strong data-i18n="alertTitle">배차 알림</strong>
               <span data-i18n="alertBody">큰 소리로 울리기 전에, 화면에서 바로 줄이세요.</span>
             </div>
+            <div class="vol-hud is-low" id="volHud">
+              <div class="vol-hud-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18">
+                  <path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm11.5 3c0-1.8-1-3.3-2.5-4.1v8.1c1.5-.7 2.5-2.2 2.5-4z"/>
+                </svg>
+              </div>
+              <div class="vol-track">
+                <div class="vol-fill" id="volFill"></div>
+              </div>
+              <div class="vol-pct" id="volPct">30</div>
+            </div>
             <button class="fab is-low" id="fab" type="button">30%</button>
             <div class="home-bar"></div>
           </div>

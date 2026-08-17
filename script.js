@@ -121,16 +121,25 @@ const i18n = {
 };
 
 const fab = document.getElementById("fab");
+const volHud = document.getElementById("volHud");
+const volPct = document.getElementById("volPct");
 const header = document.querySelector(".site-header");
 let isHigh = false;
 let autoTimer;
 
 function setVolumeState(high) {
   isHigh = high;
-  if (!fab) return;
-  fab.textContent = high ? "70%" : "30%";
-  fab.classList.toggle("is-high", high);
-  fab.classList.toggle("is-low", !high);
+  const label = high ? "70%" : "30%";
+  if (fab) {
+    fab.textContent = label;
+    fab.classList.toggle("is-high", high);
+    fab.classList.toggle("is-low", !high);
+  }
+  if (volHud) {
+    volHud.classList.toggle("is-high", high);
+    volHud.classList.toggle("is-low", !high);
+  }
+  if (volPct) volPct.textContent = high ? "70" : "30";
 }
 
 function applyLang(lang) {

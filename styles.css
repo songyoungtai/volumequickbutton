@@ -456,6 +456,66 @@ img {
   background: rgba(255, 255, 255, 0.55);
 }
 
+/* 안드로이드 스타일 측면 볼륨 조절바 */
+.vol-hud {
+  position: absolute;
+  right: 12px;
+  top: 56px;
+  z-index: 4;
+  width: 46px;
+  padding: 10px 0 8px;
+  border-radius: 24px;
+  background: rgba(18, 24, 34, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  color: #fff;
+  text-align: center;
+}
+
+.vol-hud-icon {
+  display: grid;
+  place-items: center;
+  height: 22px;
+  opacity: 0.95;
+}
+
+.vol-track {
+  position: relative;
+  width: 10px;
+  height: 132px;
+  margin: 8px auto;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.vol-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 30%;
+  border-radius: 999px;
+  background: var(--blue-bright);
+  transition: height 0.45s ease, background 0.35s ease;
+}
+
+.vol-hud.is-high .vol-fill {
+  height: 70%;
+  background: #ef5350;
+}
+
+.vol-hud.is-low .vol-fill {
+  height: 30%;
+  background: var(--blue-bright);
+}
+
+.vol-pct {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
 .fab {
   position: absolute;
   right: 22px;
