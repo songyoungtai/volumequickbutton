@@ -106,9 +106,10 @@ img {
 }
 
 .brand img {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
 }
 
 .nav-links {
@@ -197,7 +198,16 @@ img {
   padding: 56px 0 28px;
 }
 
-.eyebrow {
+.hero-icon {
+  display: block;
+  width: 108px;
+  height: 108px;
+  margin-bottom: 22px;
+  border-radius: 26px;
+  box-shadow:
+    0 16px 40px rgba(25, 118, 210, 0.38),
+    0 0 0 1px rgba(255, 255, 255, 0.16);
+}
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -259,83 +269,121 @@ img {
 
 .stage {
   position: relative;
-  min-height: 560px;
+  min-height: 640px;
   display: grid;
   place-items: center;
 }
 
 .glow {
   position: absolute;
-  width: 280px;
-  height: 280px;
+  width: 340px;
+  height: 340px;
   border-radius: 50%;
-  filter: blur(40px);
-  opacity: 0.45;
+  filter: blur(36px);
+  opacity: 0.55;
 }
 
 .glow-blue {
-  left: 8%;
-  top: 18%;
-  background: var(--blue);
+  left: 2%;
+  top: 12%;
+  background: #42a5f5;
 }
 
 .glow-red {
-  right: 10%;
-  bottom: 16%;
-  background: var(--red);
+  right: 2%;
+  bottom: 10%;
+  background: #ef5350;
 }
 
 .phone {
   position: relative;
-  width: 280px;
-  height: 560px;
-  padding: 12px;
-  border-radius: 42px;
-  background: linear-gradient(180deg, #2a3344, #121821);
-  box-shadow: var(--shadow), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  width: 312px;
+  height: 640px;
+  padding: 14px;
+  border-radius: 46px;
+  background: linear-gradient(165deg, #dce3ee 0%, #8e9aab 18%, #1a1f28 42%, #0a0d12 100%);
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.55),
+    0 0 0 2px rgba(255, 255, 255, 0.28),
+    0 0 40px rgba(66, 165, 245, 0.28);
+}
+
+.phone-btn {
+  position: absolute;
+  right: -5px;
+  width: 5px;
+  border-radius: 3px 0 0 3px;
+  background: #c5ced8;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+.phone-btn-power {
+  top: 148px;
+  height: 56px;
+}
+
+.phone-btn-vol-up,
+.phone-btn-vol-down {
+  left: -5px;
+  right: auto;
+  border-radius: 0 3px 3px 0;
+}
+
+.phone-btn-vol-up {
+  top: 132px;
+  height: 38px;
+}
+
+.phone-btn-vol-down {
+  top: 178px;
+  height: 38px;
 }
 
 .phone-screen {
   position: relative;
   height: 100%;
   overflow: hidden;
-  border-radius: 32px;
+  border-radius: 34px;
   background:
-    radial-gradient(circle at 20% 80%, rgba(25, 118, 210, 0.18), transparent 28%),
-    linear-gradient(180deg, #152033, #0c1422);
+    radial-gradient(circle at 18% 78%, rgba(66, 165, 245, 0.28), transparent 32%),
+    linear-gradient(180deg, #2b4a72, #17324f);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
 }
 
 .notch {
   position: absolute;
   top: 10px;
   left: 50%;
-  width: 92px;
-  height: 18px;
+  width: 108px;
+  height: 22px;
   transform: translateX(-50%);
   border-radius: 999px;
-  background: #070b14;
+  background: #0a0d12;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
   z-index: 2;
 }
 
 .status {
   display: flex;
   justify-content: space-between;
-  padding: 18px 18px 0;
-  font-size: 0.75rem;
-  color: #cfd8e3;
+  padding: 22px 20px 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #eef4fb;
 }
 
 .map-lines {
   position: relative;
   margin: 28px 16px 0;
-  height: 210px;
+  height: 250px;
   overflow: hidden;
   border-radius: 18px;
   background:
-    linear-gradient(90deg, transparent 19px, rgba(255, 255, 255, 0.07) 20px, transparent 21px),
-    linear-gradient(transparent 19px, rgba(255, 255, 255, 0.07) 20px, transparent 21px),
-    linear-gradient(160deg, #243656, #15253c);
+    linear-gradient(90deg, transparent 19px, rgba(255, 255, 255, 0.14) 20px, transparent 21px),
+    linear-gradient(transparent 19px, rgba(255, 255, 255, 0.14) 20px, transparent 21px),
+    linear-gradient(160deg, #4e7ab0, #2a527c);
   background-size: 40px 40px, 40px 40px, auto;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
 }
 
 .route {
@@ -344,73 +392,76 @@ img {
   top: 22%;
   width: 64%;
   height: 58%;
-  border: 3px solid #64b5f6;
+  border: 4px solid #bbdefb;
   border-left: 0;
   border-bottom: 0;
   border-radius: 0 28px 0 0;
-  box-shadow: 0 0 16px rgba(100, 181, 246, 0.45);
+  box-shadow: 0 0 18px rgba(187, 222, 251, 0.7);
 }
 
 .pin {
   position: absolute;
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  box-shadow: 0 0 0 6px rgba(229, 57, 53, 0.22);
-  background: var(--red);
+  box-shadow: 0 0 0 7px rgba(229, 57, 53, 0.28);
+  background: #ff5252;
 }
 
 .pin-a { left: 16%; top: 20%; }
 .pin-b {
   right: 16%;
   bottom: 18%;
-  background: #43a047;
-  box-shadow: 0 0 0 6px rgba(67, 160, 71, 0.22);
+  background: #66bb6a;
+  box-shadow: 0 0 0 7px rgba(102, 187, 106, 0.28);
 }
 
 .alert-card {
   margin: 16px;
   padding: 14px 16px;
   border-radius: 16px;
-  background: rgba(229, 57, 53, 0.16);
-  border: 1px solid rgba(239, 154, 154, 0.35);
+  background: rgba(255, 82, 82, 0.28);
+  border: 1px solid rgba(255, 205, 210, 0.55);
 }
 
 .alert-card strong {
   display: block;
-  font-size: 0.92rem;
+  font-size: 0.98rem;
+  color: #fff;
 }
 
 .alert-card span {
-  color: #ffcdd2;
-  font-size: 0.8rem;
+  color: #ffebee;
+  font-size: 0.84rem;
 }
 
 .home-bar {
   position: absolute;
   left: 50%;
-  bottom: 10px;
-  width: 108px;
-  height: 5px;
+  bottom: 12px;
+  width: 120px;
+  height: 6px;
   transform: translateX(-50%);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.55);
 }
 
 .fab {
   position: absolute;
   right: 22px;
-  bottom: 88px;
-  width: 72px;
-  height: 72px;
+  bottom: 96px;
+  width: 84px;
+  height: 84px;
   border: 0;
   border-radius: 50%;
   color: #fff;
   font: inherit;
-  font-size: 1.05rem;
+  font-size: 1.12rem;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.4),
+    0 0 0 4px rgba(255, 255, 255, 0.22);
   animation: float-y 3.2s ease-in-out infinite;
   transition: background 0.35s ease, transform 0.2s ease;
 }
@@ -643,7 +694,7 @@ img {
   }
 
   .stage {
-    min-height: 520px;
+    min-height: 600px;
   }
 
   .grid-3,
