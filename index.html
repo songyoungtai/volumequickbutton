@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>화면위퀵볼륨 — 화면 위 버튼으로 볼륨을 바로</title>
+  <meta name="description" content="엘리베이터, 심야, 거치대, 방수커버. 화면 위 동그란 버튼 한 번으로 볼륨을 바로 바꾸는 Android 앱, 화면위퀵볼륨.">
+  <meta name="theme-color" content="#070b14">
+  <meta property="og:title" content="화면위퀵볼륨">
+  <meta property="og:description" content="옆면 버튼 대신, 화면 위 버튼 하나. 볼륨을 바로 바꿉니다.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#top">
+        <img src="favicon.svg" alt="">
+        <span>화면위퀵볼륨</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#how" data-i18n="navHow">사용법</a>
+        <a href="#who" data-i18n="navWho">이런 분께</a>
+        <a href="#story" data-i18n="navStory">만든 이유</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" data-lang="ko" class="is-active">KO</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <a class="btn btn-primary" data-play href="https://play.google.com/store/apps/details?id=com.youngtai.floatingvolume_lun" data-i18n="navCta">앱 받기</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="wrap hero">
+      <div class="reveal">
+        <div class="eyebrow" data-i18n="eyebrow">Android · 화면 위 볼륨 버튼</div>
+        <h1 data-i18n="title">옆면 버튼 대신,<br><span class="grad">화면 위 버튼 하나.</span></h1>
+        <p class="lead" data-i18n="lead">엘리베이터 안, 조용한 밤, 거치대에 꽂힌 폰, 방수커버. 손이 닿지 않을 때 동그란 버튼 한 번으로 볼륨을 바로 바꿉니다.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" data-play href="https://play.google.com/store/apps/details?id=com.youngtai.floatingvolume_lun" data-i18n="ctaPlay">Google Play에서 받기</a>
+          <a class="btn btn-ghost" href="#how" data-i18n="ctaHow">사용법 보기</a>
+        </div>
+        <a class="play-badge" data-play href="https://play.google.com/store/apps/details?id=com.youngtai.floatingvolume_lun">
+          <img src="https://play.google.com/intl/ko_kr/badges/static/images/badges/ko_badge_web_generic.png" alt="Google Play에서 받기" data-i18n-alt="badgeAlt" height="58">
+        </a>
+      </div>
+
+      <div class="stage reveal delay-2" aria-hidden="true">
+        <div class="glow glow-blue"></div>
+        <div class="glow glow-red"></div>
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="notch"></div>
+            <div class="status"><span>12:08</span><span>LTE  84%</span></div>
+            <div class="map-lines">
+              <span class="route"></span>
+              <span class="pin pin-a"></span>
+              <span class="pin pin-b"></span>
+            </div>
+            <div class="alert-card">
+              <strong data-i18n="alertTitle">배차 알림</strong>
+              <span data-i18n="alertBody">큰 소리로 울리기 전에, 화면에서 바로 줄이세요.</span>
+            </div>
+            <button class="fab is-low" id="fab" type="button">30%</button>
+            <div class="home-bar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="who">
+      <h2 class="reveal" data-i18n="whoTitle">이런 순간을 위해 만들었습니다</h2>
+      <p class="section-desc reveal delay-1" data-i18n="whoDesc">물리 버튼이 불편한 바로 그 장면들을 기준으로 설계했습니다.</p>
+      <div class="grid-3">
+        <article class="card reveal delay-1">
+          <div class="icon-pill">🛵</div>
+          <h3 data-i18n="who1Title">퀵·배달 기사님</h3>
+          <p data-i18n="who1Body">폰 두 대를 거치대에 나란히 꽂으면 옆면 버튼은 사실상 손이 안 닿습니다.</p>
+        </article>
+        <article class="card reveal delay-2">
+          <div class="icon-pill">🌙</div>
+          <h3 data-i18n="who2Title">엘리베이터·심야</h3>
+          <p data-i18n="who2Body">갑자기 알림음이 크게 울릴 때, 주변 사람에게 폐를 끼치고 싶지 않은 순간.</p>
+        </article>
+        <article class="card reveal delay-3">
+          <div class="icon-pill">☔</div>
+          <h3 data-i18n="who3Title">한 손·방수커버</h3>
+          <p data-i18n="who3Body">짐이 가득하거나 커버를 씌우면 옆 버튼이 잘 안 눌립니다. 화면 위면 충분합니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="how">
+      <h2 class="reveal" data-i18n="howTitle">이렇게 사용하세요</h2>
+      <p class="section-desc reveal delay-1" data-i18n="howDesc">떠 있는 동그란 버튼만 기억하면 됩니다. 낮은/높은 볼륨 값은 설정에서 바꿀 수 있어요.</p>
+      <div class="grid-4">
+        <article class="card reveal delay-1">
+          <div class="step-num">1</div>
+          <h3 data-i18n="how1Title">한 번 클릭</h3>
+          <p data-i18n="how1Body">낮은 볼륨(30%) ↔ 높은 볼륨(70%)으로 바로 전환됩니다.</p>
+        </article>
+        <article class="card reveal delay-2">
+          <div class="step-num">2</div>
+          <h3 data-i18n="how2Title">두 번 클릭</h3>
+          <p data-i18n="how2Body">설정 화면이 열립니다. 크기, 투명도, 볼륨 값을 바꿀 수 있어요.</p>
+        </article>
+        <article class="card reveal delay-3">
+          <div class="step-num">3</div>
+          <h3 data-i18n="how3Title">길게 누르기</h3>
+          <p data-i18n="how3Body">위치 고정과 음소거 바로가기 메뉴가 나타납니다.</p>
+        </article>
+        <article class="card reveal delay-4">
+          <div class="step-num">4</div>
+          <h3 data-i18n="how4Title">드래그</h3>
+          <p data-i18n="how4Body">버튼을 원하는 위치로 자유롭게 옮길 수 있습니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <h2 class="reveal" data-i18n="featTitle">필요한 것만, 빠르게</h2>
+      <p class="section-desc reveal delay-1" data-i18n="featDesc">볼륨을 바꾸는 일에만 집중한 작은 앱입니다.</p>
+      <div class="grid-2">
+        <article class="card reveal delay-1">
+          <h3 data-i18n="feat1Title">볼륨 값 저장</h3>
+          <p data-i18n="feat1Body">낮은 볼륨과 높은 볼륨을 원하는 %로 저장해 두고 토글합니다.</p>
+        </article>
+        <article class="card reveal delay-2">
+          <h3 data-i18n="feat2Title">크기·투명도</h3>
+          <p data-i18n="feat2Body">화면을 가리지 않게 버튼 크기와 투명도를 조절할 수 있습니다.</p>
+        </article>
+        <article class="card reveal delay-3">
+          <h3 data-i18n="feat3Title">위치 고정</h3>
+          <p data-i18n="feat3Body">실수로 버튼이 밀리지 않도록 위치를 잠글 수 있습니다.</p>
+        </article>
+        <article class="card reveal delay-4">
+          <h3 data-i18n="feat4Title">홈 화면 아이콘</h3>
+          <p data-i18n="feat4Body">런처 아이콘을 눌러도 30% ↔ 70%로 볼륨이 바뀝니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section story" id="story">
+      <aside class="story-aside reveal">
+        <div class="eyebrow" data-i18n="storyKicker">만든 이유</div>
+        <p data-i18n="storyTitle">급할 때 알림음으로 주변에 폐를 끼치고 싶지 않은 분들을 위해.</p>
+      </aside>
+      <article class="card reveal delay-2">
+        <p data-i18n="storyBody">엘리베이터 안이나 조용한 밤, 갑자기 배차 알림음이 울리면 순간 당황스럽죠. 한 손엔 폰, 한 손엔 짐을 들고 있으면 옆면 버튼으로 볼륨 조절하기도 쉽지 않고, 비 오는 날 방수커버를 씌우면 그마저 힘들어집니다. 특히 폰 두 대를 거치대에 나란히 꽂아 다니시는 퀵서비스·배달 기사님들껜 옆 버튼 조작이 사실상 불가능하고요. 화면 위 버튼 하나로 언제든 빠르게 볼륨을 조절해보세요.</p>
+      </article>
+    </section>
+
+    <section class="wrap">
+      <div class="cta-banner reveal">
+        <h2 data-i18n="bottomTitle">지금 화면 위에 버튼을 올려보세요</h2>
+        <p data-i18n="bottomDesc">권한을 켠 뒤, 동그란 버튼 한 번이면 볼륨이 바뀝니다.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" data-play href="https://play.google.com/store/apps/details?id=com.youngtai.floatingvolume_lun" data-i18n="ctaPlay">Google Play에서 받기</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span data-i18n="footerCopy">화면위퀵볼륨 · Floating Volume</span>
+      <a href="https://songyoungtai.github.io/volumequickbutton-privacy/" data-i18n="privacy">개인정보처리방침</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
