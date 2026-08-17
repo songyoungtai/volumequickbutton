@@ -3,6 +3,7 @@ const PLAY_URL = "https://play.google.com/store/apps/details?id=com.youngtai.flo
 
 const i18n = {
   ko: {
+    navSettings: "설정 열기",
     navHow: "사용법",
     navWho: "이런 분께",
     navStory: "만든 이유",
@@ -11,9 +12,16 @@ const i18n = {
     title: "옆면 버튼 대신,<br><span class=\"grad\">화면 위 버튼 하나.</span>",
     lead: "엘리베이터 안, 조용한 밤, 거치대에 꽂힌 폰, 방수커버. 손이 닿지 않을 때 동그란 버튼 한 번으로 볼륨을 바로 바꿉니다.",
     ctaPlay: "Google Play에서 받기",
-    ctaHow: "사용법 보기",
+    ctaHow: "설정 여는 법",
     alertTitle: "배차 알림",
     alertBody: "큰 소리로 울리기 전에, 화면에서 바로 줄이세요.",
+    setTitle: "설정 화면은 이렇게 여세요",
+    setDesc: "다른 앱처럼 홈 화면 아이콘을 한 번 눌러도 설정이 열리지 않습니다. 아이콘을 누르면 볼륨만 바뀝니다.",
+    setNotice: "플로팅 버튼을 시작하려면 런처 아이콘을 <strong>길게 누른 뒤</strong>, 바로가기 메뉴의 <strong>설정</strong>을 탭해야 합니다.",
+    setStep1: "홈 화면에서 화면위퀵볼륨 아이콘을 길게 누릅니다.",
+    setStep2: "바로가기 메뉴에서 분홍색으로 표시된 「설정(다른앱위에표시)」를 탭합니다.",
+    setCaption: "아이콘을 길게 누르면 설정 바로가기가 나타납니다.",
+    setShotAlt: "런처 아이콘을 길게 눌러 설정을 여는 화면",
     whoTitle: "이런 순간을 위해 만들었습니다",
     whoDesc: "물리 버튼이 불편한 바로 그 장면들을 기준으로 설계했습니다.",
     who1Title: "퀵·배달 기사님",
@@ -27,7 +35,7 @@ const i18n = {
     how1Title: "한 번 클릭",
     how1Body: "낮은 볼륨(30%) ↔ 높은 볼륨(70%)으로 바로 전환됩니다.",
     how2Title: "두 번 클릭",
-    how2Body: "설정 화면이 열립니다. 크기, 투명도, 볼륨 값을 바꿀 수 있어요.",
+    how2Body: "떠 있는 버튼을 두 번 누르면 설정 화면이 열립니다. 홈 아이콘을 눌러서는 열리지 않아요.",
     how3Title: "길게 누르기",
     how3Body: "위치 고정과 음소거 바로가기 메뉴가 나타납니다.",
     how4Title: "드래그",
@@ -52,6 +60,7 @@ const i18n = {
     badgeAlt: "Google Play에서 받기"
   },
   en: {
+    navSettings: "Open Settings",
     navHow: "How to use",
     navWho: "For whom",
     navStory: "Why",
@@ -60,9 +69,16 @@ const i18n = {
     title: "Skip the side buttons.<br><span class=\"grad\">One button on your screen.</span>",
     lead: "In an elevator, late at night, on a phone mount, or under a waterproof cover — tap the floating button and volume changes instantly.",
     ctaPlay: "Get it on Google Play",
-    ctaHow: "See how it works",
+    ctaHow: "How to open Settings",
     alertTitle: "Dispatch alert",
     alertBody: "Turn it down on screen, before it gets loud.",
+    setTitle: "This is how you open Settings",
+    setDesc: "Unlike most apps, tapping the home screen icon does not open Settings. A tap only switches the volume.",
+    setNotice: "To start the floating button, <strong>long-press</strong> the launcher icon, then tap <strong>Settings</strong> in the shortcut menu.",
+    setStep1: "On the home screen, long-press the Floating Volume icon.",
+    setStep2: "In the shortcut menu, tap the highlighted “Settings (display over other apps)”.",
+    setCaption: "Long-press the icon to reveal the Settings shortcut.",
+    setShotAlt: "Long-press the launcher icon to open Settings",
     whoTitle: "Made for moments like these",
     whoDesc: "Designed around the times physical volume keys get in the way.",
     who1Title: "Delivery riders",
@@ -76,7 +92,7 @@ const i18n = {
     how1Title: "Single tap",
     how1Body: "Toggles low volume (30%) ↔ high volume (70%).",
     how2Title: "Double tap",
-    how2Body: "Opens Settings. Change size, opacity, and volume values.",
+    how2Body: "Double-tap the floating button to open Settings. Tapping the home icon will not open it.",
     how3Title: "Long press",
     how3Body: "Opens shortcuts for lock position and mute.",
     how4Title: "Drag",
@@ -125,6 +141,9 @@ function applyLang(lang) {
   document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
     const key = el.getAttribute("data-i18n-alt");
     if (dict[key]) el.setAttribute("alt", dict[key]);
+  });
+  document.querySelectorAll("[data-lang-shot]").forEach((img) => {
+    img.hidden = img.getAttribute("data-lang-shot") !== lang;
   });
   document.querySelectorAll(".lang-toggle button").forEach((btn) => {
     btn.classList.toggle("is-active", btn.dataset.lang === lang);

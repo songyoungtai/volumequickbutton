@@ -443,6 +443,56 @@ img {
   color: var(--muted);
 }
 
+.guide {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.notice {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(240, 168, 192, 0.12);
+  border: 1px solid rgba(240, 168, 192, 0.4);
+  color: #f8e6ec;
+}
+
+.guide-steps {
+  margin: 18px 0 0;
+  padding-left: 1.2rem;
+  color: var(--muted);
+}
+
+.guide-steps li + li {
+  margin-top: 10px;
+}
+
+.guide-shot {
+  margin: 0;
+  padding: 12px;
+  border-radius: 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.16);
+}
+
+.guide-shot img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  object-position: left top;
+  border-radius: 16px;
+  background: #4aa89a;
+}
+
+.guide-shot figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
 .grid-3,
 .grid-4,
 .grid-2 {
@@ -587,7 +637,8 @@ img {
   }
 
   .hero,
-  .story {
+  .story,
+  .guide {
     grid-template-columns: 1fr;
   }
 
@@ -611,8 +662,8 @@ img {
     display: none;
   }
 
-  .hero {
-    padding-top: 28px;
+  .guide-shot img {
+    height: 320px;
   }
 }
 
