@@ -208,6 +208,8 @@ img {
     0 16px 40px rgba(25, 118, 210, 0.38),
     0 0 0 1px rgba(255, 255, 255, 0.16);
 }
+
+.eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -223,15 +225,23 @@ img {
 .hero h1 {
   margin: 18px 0 16px;
   font-size: clamp(2.2rem, 5vw, 3.6rem);
-  line-height: 1.18;
+  line-height: 1.25;
   letter-spacing: -0.045em;
 }
 
 .grad {
-  background: linear-gradient(90deg, #90caf9, #42a5f5 40%, #ef9a9a);
+  color: #90caf9;
+  -webkit-text-fill-color: #90caf9;
+  background: linear-gradient(90deg, #b3e5fc, #64b5f6 45%, #ffab91);
   -webkit-background-clip: text;
   background-clip: text;
-  color: transparent;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .grad {
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
 }
 
 .lead {
@@ -691,6 +701,20 @@ img {
   .story,
   .guide {
     grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.85rem, 7.2vw, 2.4rem);
+    line-height: 1.35;
+  }
+
+  .grad {
+    background: none;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+    color: #90caf9;
+    -webkit-text-fill-color: #90caf9;
+    text-shadow: 0 0 18px rgba(144, 202, 249, 0.35);
   }
 
   .stage {
