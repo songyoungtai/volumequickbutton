@@ -67,7 +67,7 @@ const i18n = {
     navStory: "Why",
     navCta: "Get the app",
     brandName: "Floating Volume",
-    eyebrow: "Android · Floating Volume",
+    eyebrow: "Android · On-screen volume button",
     title: "Skip the side buttons.<br><span class=\"grad\">One button on your screen.</span>",
     lead: "In an elevator, late at night, on a phone mount, or under a waterproof cover — tap the floating button and volume changes instantly.",
     ctaPlay: "Get it on Google Play",
