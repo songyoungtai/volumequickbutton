@@ -286,11 +286,13 @@ img {
 
 .glow {
   position: absolute;
+  z-index: 0;
   width: 340px;
   height: 340px;
   border-radius: 50%;
   filter: blur(36px);
   opacity: 0.55;
+  pointer-events: none;
 }
 
 .glow-blue {
@@ -307,6 +309,7 @@ img {
 
 .phone {
   position: relative;
+  z-index: 2;
   width: 312px;
   height: 640px;
   padding: 14px;
@@ -459,17 +462,18 @@ img {
 /* 안드로이드 스타일 측면 볼륨 조절바 */
 .vol-hud {
   position: absolute;
-  right: 12px;
+  right: 14px;
   top: 56px;
-  z-index: 4;
-  width: 46px;
+  z-index: 5;
+  width: 52px;
   padding: 10px 0 8px;
-  border-radius: 24px;
-  background: rgba(18, 24, 34, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 26px;
+  background: rgba(18, 24, 34, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
   color: #fff;
   text-align: center;
+  pointer-events: none;
 }
 
 .vol-hud-icon {
@@ -481,12 +485,12 @@ img {
 
 .vol-track {
   position: relative;
-  width: 10px;
-  height: 132px;
+  width: 12px;
+  height: 148px;
   margin: 8px auto;
   overflow: hidden;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .vol-fill {
@@ -494,19 +498,22 @@ img {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 30%;
+  height: 100%;
   border-radius: 999px;
   background: var(--blue-bright);
-  transition: height 0.45s ease, background 0.35s ease;
+  transform: scaleY(0.3);
+  transform-origin: bottom center;
+  will-change: transform;
+  transition: transform 0.45s ease, background 0.35s ease;
 }
 
 .vol-hud.is-high .vol-fill {
-  height: 70%;
+  transform: scaleY(0.7);
   background: #ef5350;
 }
 
 .vol-hud.is-low .vol-fill {
-  height: 30%;
+  transform: scaleY(0.3);
   background: var(--blue-bright);
 }
 

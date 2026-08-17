@@ -122,6 +122,7 @@ const i18n = {
 
 const fab = document.getElementById("fab");
 const volHud = document.getElementById("volHud");
+const volFill = document.getElementById("volFill");
 const volPct = document.getElementById("volPct");
 const header = document.querySelector(".site-header");
 let isHigh = false;
@@ -129,9 +130,9 @@ let autoTimer;
 
 function setVolumeState(high) {
   isHigh = high;
-  const label = high ? "70%" : "30%";
+  const pct = high ? 70 : 30;
   if (fab) {
-    fab.textContent = label;
+    fab.textContent = pct + "%";
     fab.classList.toggle("is-high", high);
     fab.classList.toggle("is-low", !high);
   }
@@ -139,7 +140,12 @@ function setVolumeState(high) {
     volHud.classList.toggle("is-high", high);
     volHud.classList.toggle("is-low", !high);
   }
-  if (volPct) volPct.textContent = high ? "70" : "30";
+  // 데스크톱 브라우저는 height % 전환이 종종 무시되어 transform으로 직접 지정
+  if (volFill) {
+    volFill.style.transform = "scaleY(" + (pct / 100) + ")";
+    volFill.style.background = high ? "#ef5350" : "#42a5f5";
+  }
+  if (volPct) volPct.textContent = String(pct);
 }
 
 function applyLang(lang) {
